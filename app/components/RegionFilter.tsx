@@ -8,8 +8,8 @@ export default function RegionFilter({
   const regions = ["All", "Asia", "Europe", "Middle East"];
 
   return (
-    <div>
-      <h3 className="mb-3 font-semibold text-slate-700">
+    <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+      <h3 className="font-semibold text-slate-700 whitespace-nowrap">
         Filter by Region
       </h3>
 

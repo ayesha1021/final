@@ -41,7 +41,7 @@ export default function Home() {
         Discover amazing destinations and plan your next adventure.
       </p>
     </div>
-    <div className="mx-auto mb-8 flex max-w-7xl flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-4 mb-8">
        <RegionFilter
         selectedRegion={selectedRegion}
         onRegionChange={handleRegionChange}
