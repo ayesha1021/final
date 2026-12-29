@@ -80,7 +80,7 @@ export default async function PackageDetail({
         {/* What's Included */}
         <section className="mt-8">
           <h2 className="mb-4 text-xl font-bold">
-            What's Included
+            <h2>What&apos;s Included</h2>
           </h2>
 
           <ul className="list-disc space-y-2 pl-6 text-gray-600">
