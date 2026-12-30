@@ -43,7 +43,7 @@ export default function PackageCard(props: Package) {
             View Details
           </Link>
 
-          <QuoteButton />
+          {/* <QuoteButton /> */}
 
         </div>
       </div>

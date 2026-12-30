@@ -2,8 +2,9 @@
 import packagesData from "@/app/data/packages.json";
 import type { Package } from "@/app/types/package";
 import { notFound } from "next/navigation";
-import QuoteButton from "@/app/components/QuoteButton";
 import Link from "next/link";
+import QuoteForm from "@/app/components/QuoteForm";
+
 
 type PageProps = {
   params: Promise<{
@@ -92,7 +93,10 @@ export default async function PackageDetail({
 
         {/* Request a Quote */}
         <div className="mt-8">
-          <QuoteButton />
+           <QuoteForm
+              packageName={selectedPackage.title}
+              priceAed={selectedPackage.priceAed}
+             />
         </div>
 
       </div>
