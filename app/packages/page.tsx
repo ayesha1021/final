@@ -40,7 +40,6 @@ export default function PackagesPage() {
     async function getPackages() {
       try {
         const response = await fetch("/api/packages");
-        //const response = await fetch("/api/wrong-url");
 
         if (!response.ok) {
           throw new Error("Failed to fetch packages");

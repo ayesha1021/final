@@ -1,0 +1,2 @@
+- Without a loading state: Users won't know whether the application is still working or has become stuck.
+- Without an error state: Users might see an empty page without understanding what went wrong.
