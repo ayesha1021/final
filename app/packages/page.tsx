@@ -7,7 +7,7 @@ import type { Package } from "@/app/types/package";
 
 import PackageCard from "@/app/components/PackageCard";
 import RegionFilter from "@/app/components/RegionFilter";
-import SortButton from "@/app/components/SortButton";
+// import SortButton from "@/app/components/SortButton";
 
 // Loading Placeholder Card
 function LoadingCard() {
@@ -40,7 +40,6 @@ export default function PackagesPage() {
     async function getPackages() {
       try {
         const response = await fetch("/api/packages");
-        //const response = await fetch("/api/wrong-url");
 
         if (!response.ok) {
           throw new Error("Failed to fetch packages");
@@ -71,7 +70,11 @@ export default function PackagesPage() {
   const [selectedRegion, setSelectedRegion] = useState("All");
 
   // Store sorting state
-  const [isSorted, setIsSorted] = useState(false);
+  // const [isSorted, setIsSorted] = useState(false);
+  const [sortOption, setSortOption] =useState("");
+
+  //Store search input
+  const [search, setSearch] = useState("");
 
   // Update selected region
   const handleRegionChange = (region: string) => {
@@ -79,24 +82,41 @@ export default function PackagesPage() {
   };
 
   // Sort packages by price
-  const handleSort = () => {
-    setIsSorted(true);
+  const handleSort = (value : string) => {
+    setSortOption(value);
   };
 
   // Filter packages according to selected region
   const filteredPackages = packages.filter((item) => {
-    return (
+    const searchTerm =search.toLowerCase();
+    const matchesRegion =
       selectedRegion === "All" ||
-      item.region === selectedRegion
-    );
+      item.region === selectedRegion;
+
+      const matchesSearch =
+      item.title.toLowerCase().includes(searchTerm) ||
+      item.destination.toLowerCase().includes(searchTerm);
+    return matchesRegion && matchesSearch;
   });
 
+   //Found Packages
+   const packagesFound = filteredPackages.length;
+
   // Sort filtered packages by price
-  const displayedPackages = isSorted
-    ? [...filteredPackages].sort(
-        (a, b) => a.priceAed - b.priceAed
-      )
-    : filteredPackages;
+  const displayedPackages =  [...filteredPackages].sort(
+        (a, b) => { 
+          if (sortOption === "low-to-high") {
+            return a.priceAed - b.priceAed;
+          }
+          if (sortOption === "high-to-low"){
+            return b.priceAed -a.priceAed;
+          }
+          if (sortOption === "shortest") {
+            return a.nights - b.nights;
+          }
+          return 0;
+        }
+      );
 
   // Loading condition
   if (loading) {
@@ -145,23 +165,53 @@ export default function PackagesPage() {
 
       {/* Filter and Sort Section */}
       <div className="mb-8 flex flex-col gap-4">
+        <input type="text" placeholder="Search by title or destination..." value={search} onChange={(e) =>setSearch(e.target.value)} className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-slate-800 outline-none focus:border-blue-500"
+        />
         <RegionFilter
           selectedRegion={selectedRegion}
           onRegionChange={handleRegionChange}
         />
 
-        <SortButton onSort={handleSort} />
+        {/* <SortButton onSort={handleSort} /> */}
+        <select value={sortOption} onChange={(e) =>handleSort(e.target.value)}
+          className="w-full rounded-lg border border-gray-300 bg-whitepx-4 py-3 text-slate-800">
+            {/* <option value="">Select Sorting Options</option> */}
+             <option value ="">Default</option>
+            <option value="low-to-high">Price Low to high</option>
+            <option value="high-to-low">Price High to low</option>
+            <option value="shortest">Shortest Trip</option>
+          </select>
+        
       </div>
 
-      {/* Package Cards Grid */}
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
-        {displayedPackages.map((item) => (
-          <PackageCard
-            key={item.slug}
-            {...item}
-          />
-        ))}
-      </div>
+      {/* Show packages count */}
+      <p className="mb-4 text-sm font-medium text-gray-700">{packagesFound} packages found</p>
+      {packagesFound === 0 ? (
+  <div className="py-8 text-center">
+    <p className="mb-4 text-gray-600">
+      No packages found
+    </p>
+
+    <button
+      onClick={() => {
+        setSearch("");
+        setSelectedRegion("All");
+        setSortOption("");
+      }}
+      className="rounded-lg bg-blue-600 px-4 py-2 text-white"
+    >
+      Clear filters
+    </button>
+  </div>
+) : (
+  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {displayedPackages.map((item) => (
+      <PackageCard key={item.slug} {...item} />
+    ))}
+  </div>
+)}
+
+     
 
     </main>
   );
