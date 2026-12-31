@@ -2,8 +2,9 @@
 import packagesData from "@/app/data/packages.json";
 import type { Package } from "@/app/types/package";
 import { notFound } from "next/navigation";
-import QuoteButton from "@/app/components/QuoteButton";
 import Link from "next/link";
+import QuoteForm from "@/app/components/QuoteForm";
+
 
 type PageProps = {
   params: Promise<{
@@ -80,8 +81,8 @@ export default async function PackageDetail({
         {/* What's Included */}
         <section className="mt-8">
           <h2 className="mb-4 text-xl font-bold">
-            <h2>What&apos;s Included</h2>
-          </h2>
+            What&apos;s Included</h2>
+
 
           <ul className="list-disc space-y-2 pl-6 text-gray-600">
             {selectedPackage.includes.map((item) => (
@@ -92,7 +93,10 @@ export default async function PackageDetail({
 
         {/* Request a Quote */}
         <div className="mt-8">
-          <QuoteButton />
+           <QuoteForm
+              packageName={selectedPackage.title}
+              priceAed={selectedPackage.priceAed}
+             />
         </div>
 
       </div>

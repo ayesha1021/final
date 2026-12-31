@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -7,7 +6,6 @@ import type { Package } from "@/app/types/package";
 
 import PackageCard from "@/app/components/PackageCard";
 import RegionFilter from "@/app/components/RegionFilter";
-// import SortButton from "@/app/components/SortButton";
 
 // Loading Placeholder Card
 function LoadingCard() {
@@ -150,6 +148,7 @@ export default function PackagesPage() {
   }
 
   return (
+    
     <main className="min-h-screen bg-slate-50 px-4 py-10 sm:px-8 lg:px-16">
 
       {/* Page Heading */}
@@ -203,16 +202,18 @@ export default function PackagesPage() {
       Clear filters
     </button>
   </div>
+  
 ) : (
   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
     {displayedPackages.map((item) => (
       <PackageCard key={item.slug} {...item} />
+      
     ))}
   </div>
+  
 )}
 
      
-
-    </main>
-  );
+  </main>
+);
 }

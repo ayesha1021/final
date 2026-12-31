@@ -1,15 +1,16 @@
 
 import Link from "next/link";
 import type { Package } from "@/app/types/package";
-import QuoteButton from "./QuoteButton";
-
+import Image from "next/image";
 export default function PackageCard(props: Package) {
   return (
     <div className="overflow-hidden rounded-2xl bg-white shadow-md transition duration-300 hover:shadow-xl">
 
-      <img
+      <Image
         src={props.imageUrl}
         alt={props.title}
+        width={400}
+        height={250}
         className="h-56 w-full object-cover"
       />
 
@@ -43,7 +44,7 @@ export default function PackageCard(props: Package) {
             View Details
           </Link>
 
-          <QuoteButton />
+          {/* <QuoteButton /> */}
 
         </div>
       </div>
