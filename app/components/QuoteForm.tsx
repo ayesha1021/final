@@ -52,12 +52,13 @@ export default function QuoteForm(
     }
 
     // Email validation
-    if (email.trim() === "") {
-      newErrors.email = "Email is required";
-    } else if (!email.includes("@") || !email.includes(".")) {
-      newErrors.email = "Enter a valid email";
-    }
-
+if (email.trim() === "") {
+  newErrors.email = "Email is required";
+} else if (
+  !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
+) {
+  newErrors.email = "Enter a valid email";
+}
     // Phone validation
     if (phone.trim() === "") {
       newErrors.phone = "Phone is required";
@@ -83,10 +84,11 @@ export default function QuoteForm(
     if (travellers === "") {
       newErrors.travellers = "Travellers are required";
     } else if (
+      !Number.isInteger(Number(travellers)) ||
       Number(travellers) < 1 ||
       Number(travellers) > 10
     ) {
-      newErrors.travellers = "Enter 1 to 10 travellers";
+      newErrors.travellers = "Enter a whole number between 1 and 10";
     }
 
     // Update errors
@@ -157,11 +159,12 @@ export default function QuoteForm(
 
         {/* Name */}
         <div>
-          <label className="mb-2 block font-medium">
+          <label htmlFor="name" className="mb-2 block font-medium">
             Name
           </label>
 
           <input
+            id="name"
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -176,11 +179,12 @@ export default function QuoteForm(
 
         {/* Email */}
         <div>
-          <label className="mb-2 block font-medium">
+          <label htmlFor="email" className="mb-2 block font-medium">
             Email
           </label>
 
           <input
+            id="email"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -195,11 +199,12 @@ export default function QuoteForm(
 
         {/* Phone */}
         <div>
-          <label className="mb-2 block font-medium">
+          <label htmlFor="phone" className="mb-2 block font-medium">
             Phone Number
           </label>
 
           <input
+            id="phone"
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
@@ -214,11 +219,12 @@ export default function QuoteForm(
 
         {/* Date */}
         <div>
-          <label className="mb-2 block font-medium">
+          <label htmlFor="date" className="mb-2 block font-medium">
             Travel Date
           </label>
 
           <input
+            id="date"
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
@@ -232,12 +238,16 @@ export default function QuoteForm(
 
         {/* Travellers */}
         <div>
-          <label className="mb-2 block font-medium">
+          <label htmlFor="travellers" className="mb-2 block font-medium">
             Travellers
           </label>
 
           <input
+           id="travellers"
             type="number"
+            min="1"
+            max="10"
+            step="1"
             value={travellers}
             onChange={(e) => setTravellers(e.target.value)}
             placeholder="Enter number of travellers"
@@ -257,12 +267,6 @@ export default function QuoteForm(
           Submit Quote Request
         </button>
 
-        {/* Thank You Message */}
-        {submitted && (
-          <p className="text-center font-semibold text-green-600">
-            Thank you! Your quote request has been submitted successfully.
-          </p>
-        )}
 
       </form>
     </div>

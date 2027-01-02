@@ -15,7 +15,5 @@ export type RegionFilterProps= {
   onRegionChange: (region: string) => void;
 };
 
-export type SortButtonProps ={
-  onSort: () =>void;
-}
+
 
